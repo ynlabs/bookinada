@@ -1,1 +1,3 @@
 openapi-spec-validator
+pytest
+httpx2>=2.0.0
