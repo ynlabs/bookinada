@@ -19,8 +19,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.txt
 
-      - name: Install development dependencies
-        run: python -m pip install -r requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt -r services/hotel/requirements.txt
 
       - name: Validate OpenAPI specifications
         run: python scripts/validate_api.py
+
+      - name: Run Hotel tests
+        working-directory: services/hotel
+        run: python -m pytest tests -q
