@@ -4,7 +4,7 @@ from app.domain.hotel_offer import HotelOffer
 from datetime import date, timedelta
 
 
-# 用户想完成的事情，并执行其中的业务规则
+# 根据业务规则筛选数据
 class HotelService:
     def __init__(self, repository: HotelRepository) -> None:
         self.repository = repository

@@ -4,6 +4,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.bootstrap import create_demo_service
+from app.schemas import ErrorResponse, HotelSearchResponse
 
 app = FastAPI()
 hotel_service = create_demo_service()
@@ -24,7 +25,16 @@ def handle_request_validation_error(
     )
 
 
-@app.get("/hotel-offers")
+@app.get(
+    "/hotel-offers",
+    response_model=HotelSearchResponse,
+    responses={
+        400: {
+            "model": ErrorResponse,
+            "description": "Missing or invalid search parameters",
+        }
+    },
+)
 def search_hotel_offers(
     destination: str,
     check_in: date = Query(alias="checkIn"),
