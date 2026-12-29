@@ -29,3 +29,32 @@ def test_repository_finds_city_offers_and_room_inventory():
     assert repository.get_availability("H001", "standard") == {night: 2}
     assert repository.get_availability("H001", "deluxe") == {night: 1}
     assert repository.get_availability("H002", "standard") == {night: 5}
+
+
+def test_find_offer_by_id_returns_matching_offer():
+    hotel = Hotel("H001", "Isar Hotel", "Munich")
+    standard = HotelOffer("O001", hotel, "standard")
+    deluxe = HotelOffer("O002", hotel, "deluxe")
+
+    repository = HotelRepository(
+        hotels=[hotel],
+        offers=[standard, deluxe],
+    )
+
+    result = repository.find_offer_by_id("O002")
+
+    assert result is deluxe
+
+
+def test_find_offer_by_id_returns_none_when_not_found():
+    hotel = Hotel("H001", "Isar Hotel", "Munich")
+    standard = HotelOffer("O001", hotel, "standard")
+
+    repository = HotelRepository(
+        hotels=[hotel],
+        offers=[standard],
+    )
+
+    result = repository.find_offer_by_id("O999")
+
+    assert result is None

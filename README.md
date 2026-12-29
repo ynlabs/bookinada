@@ -17,8 +17,14 @@ This is a personal learning project based on TUM's Advanced Topics in Software E
 
 - Requirements and system architecture documented.
 - Initial Hotel and Flight REST APIs defined using OpenAPI 3.0.3.
-- Both API contracts pass local Python-based validation.
-- GitHub Actions workflow updated for automated API validation. Remote verification is pending.
+- Hotel search, offer details, reservation creation, and health check implemented in FastAPI.
+- Hotel reservations recheck nightly availability and update in-memory inventory under a shared lock.
+- Automated tests cover normal requests, validation errors, inventory changes, and concurrent booking.
+- GitHub Actions is configured to validate both OpenAPI contracts and run the Hotel tests.
+
+The Hotel implementation is a single-process learning service. Data resets on restart;
+PostgreSQL, multiple application instances, and cloud deployment remain planned.
+See the [Hotel walkthrough](services/hotel/README.md) for the architecture and a complete booking example.
 
 ## Technology stack
 
@@ -32,22 +38,27 @@ This is a personal learning project based on TUM's Advanced Topics in Software E
 
 ## Project setup
 
-Create and activate a virtual environment:
+From the repository root, create and activate the Hotel virtual environment:
 
 ```bash
+cd services/hotel
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install development dependencies:
+Install dependencies and start the API:
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt -r ../../requirements-dev.txt
+python -m uvicorn app.main:app --reload --port 3002
 ```
+
+Open http://127.0.0.1:3002/docs to try the endpoints.
+Run `python -m pytest tests -q` from `services/hotel` to execute the tests.
 
 ## API validation
 
-Run from the repository root:
+With the Hotel virtual environment active, run from the repository root:
 
 ```bash
 python scripts/validate_api.py
