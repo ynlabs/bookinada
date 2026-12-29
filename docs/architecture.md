@@ -1,5 +1,21 @@
 # Bookinada Architecture
 
+## Current Hotel implementation
+
+The Hotel application implements offer search, offer details, reservation creation,
+and a health endpoint. Its layers are `domain` (plain Python objects and business
+exceptions), `repositories` (in-memory data), `services` (business rules), `schemas`
+(HTTP data models), and `main.py` (HTTP routes). `bootstrap.py` wires the objects together.
+
+Reservation creation holds the repository's shared `RLock` across the availability
+check and save. Nightly inventory is prepared on a copy before saving it with the
+reservation. This protects concurrent requests using the same in-process repository;
+it does not provide database transactions, crash durability, or cross-process locking.
+Use one application worker until persistent transactional storage is implemented.
+
+The PostgreSQL and multi-service deployment below remain the intended architecture.
+See the [Hotel walkthrough](../services/hotel/README.md) for runnable examples and limits.
+
 ## Component responsibilities
 
 The responsibilities below are mapped to the proposed deployment units in the Deployment design section.
